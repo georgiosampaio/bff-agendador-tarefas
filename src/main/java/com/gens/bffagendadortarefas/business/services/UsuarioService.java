@@ -7,6 +7,7 @@ import com.gens.bffagendadortarefas.business.dto.in.UsuarioRequestDTO;
 import com.gens.bffagendadortarefas.business.dto.out.EnderecoResponseDTO;
 import com.gens.bffagendadortarefas.business.dto.out.TelefoneResponseDTO;
 import com.gens.bffagendadortarefas.business.dto.out.UsuarioResponseDTO;
+import com.gens.bffagendadortarefas.business.dto.out.ViaCepResponseDTO;
 import com.gens.bffagendadortarefas.infraestructure.client.UsuarioClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -55,5 +56,8 @@ public class UsuarioService {
         return usuarioClient.cadastraTelefone(telefoneRequestDTO, token);
     }
 
+    public ViaCepResponseDTO buscarEnderecoPorCep(String cep) {
+        return usuarioClient.buscarEnderecoPorCep(cep);
+    }
 
 }

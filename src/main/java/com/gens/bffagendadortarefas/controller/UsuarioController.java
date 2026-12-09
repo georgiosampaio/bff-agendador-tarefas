@@ -5,6 +5,7 @@ import com.gens.bffagendadortarefas.business.dto.in.LoginRequestDTO;
 import com.gens.bffagendadortarefas.business.dto.out.EnderecoResponseDTO;
 import com.gens.bffagendadortarefas.business.dto.out.TelefoneResponseDTO;
 import com.gens.bffagendadortarefas.business.dto.out.UsuarioResponseDTO;
+import com.gens.bffagendadortarefas.business.dto.out.ViaCepResponseDTO;
 import com.gens.bffagendadortarefas.business.services.UsuarioService;
 import com.gens.bffagendadortarefas.business.dto.in.EnderecoRequestDTO;
 import com.gens.bffagendadortarefas.business.dto.in.TelefoneRequestDTO;
@@ -52,6 +53,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "200", description = "Usuário encontrado com sucesso")
     @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @GetMapping
     public ResponseEntity<UsuarioResponseDTO> buscarUsuarioPorEmail(@RequestParam("email") String email,
                                                                     @RequestHeader(name = "Authorization", required = false) String token) {
@@ -60,6 +62,7 @@ public class UsuarioController {
 
     @Operation(summary = "Deleta usuário por email", description = "Deleta um usuário pelo email")
     @ApiResponse(responseCode = "200", description = "Usuário deletado com sucesso")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
     @DeleteMapping("/{email}")
@@ -71,6 +74,7 @@ public class UsuarioController {
 
     @Operation(summary = "Atualiza dados do usuário", description = "Atualiza os dados de um usuário")
     @ApiResponse(responseCode = "200", description = "Dados do usuário atualizados com sucesso")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
     @PutMapping
@@ -82,6 +86,7 @@ public class UsuarioController {
     @Operation(summary = "Atualiza endereço do usuário", description = "Atualiza o endereço de um usuário")
     @ApiResponse(responseCode = "200", description = "Endereço do usuário atualizado com sucesso")
     @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "409", description = "Endereço já existe")
     @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
     @PutMapping("/endereco")
@@ -94,6 +99,7 @@ public class UsuarioController {
     @Operation(summary = "Atualiza telefone do usuário", description = "Atualiza o telefone de um usuário")
     @ApiResponse(responseCode = "200", description = "Telefone do usuário atualizado com sucesso")
     @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "409", description = "Telefone já existe")
     @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
     @PutMapping("/telefone")
@@ -106,6 +112,7 @@ public class UsuarioController {
     @Operation(summary = "Cadastra endereço do usuário", description = "Cadastra o endereço de um usuário")
     @ApiResponse(responseCode = "200", description = "Endereço do usuário cadastrado com sucesso")
     @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "409", description = "Endereço já existe")
     @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
     @PostMapping("/endereco")
@@ -117,12 +124,22 @@ public class UsuarioController {
     @Operation(summary = "Cadastra telefone do usuário", description = "Cadastra o telefone de um usuário")
     @ApiResponse(responseCode = "200", description = "Telefone do usuário cadastrado com sucesso")
     @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "409", description = "Telefone já existe")
     @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
     @PostMapping("/telefone")
     public ResponseEntity<TelefoneResponseDTO> cadastraTelefone(@RequestBody TelefoneRequestDTO telefoneRequestDTO,
                                                                 @RequestHeader(name = "Authorization", required = false) String token) {
         return ResponseEntity.ok(usuarioService.cadastraTelefone(token, telefoneRequestDTO));
+    }
+    @Operation(summary = "Busca endereço por CEP", description = "Busca o endereço de um usuário pelo CEP")
+    @ApiResponse(responseCode = "200", description = "Endereço encontrado com sucesso")
+    @ApiResponse(responseCode = "404", description = "Endereço não encontrado")
+    @ApiResponse(responseCode = "400", description = " CEP inválido")
+    @ApiResponse(responseCode = "500", description = "Erro interno do servidor")
+    @GetMapping("/endereco/{cep}")
+    public ResponseEntity<ViaCepResponseDTO> buscarEnderecoPorCep(@PathVariable("cep") String cep) {
+        return ResponseEntity.ok(usuarioService.buscarEnderecoPorCep(cep));
     }
 
 }

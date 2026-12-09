@@ -10,7 +10,7 @@ notificacao:
 server:
   port: 8083
 cron:
-  expression: 0 0/5 14 * * ?
+  expression:  0 0/5 14 * * ?
 cronusuario:
   email: "admin@admin.com"
   senha: "123456"

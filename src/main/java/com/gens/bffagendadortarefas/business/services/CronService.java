@@ -25,7 +25,7 @@ public class CronService {
     @Value("${cronusuario.email}")
     private String email;
 
-    @Value("${cronusuario.senha}")
+    @Value("ge${cronusuario.senha}")
     private String senha;
 
     @Scheduled(cron = "${cron.expression}")
@@ -34,7 +34,7 @@ public class CronService {
         String token = login(converterParaLoginRequestDTO());
         log.info("Iniciando a busca de tarefas pendentes para envio de notificações.");
         LocalDateTime dataAtual = LocalDateTime.now();
-        LocalDateTime dataFutura = LocalDateTime.now().plusHours(2);
+        LocalDateTime dataFutura = LocalDateTime.now().plusHours(1);
 
         List<TarefasResponseDTO> listaTarefas = tarefasService.buscarTarefasPorPeriodo(dataAtual, dataFutura, token );;
         log.info("Tarefas econtradas" + listaTarefas);
